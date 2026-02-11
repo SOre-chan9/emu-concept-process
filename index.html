@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>えみゅアカウント — SNSコンセプト設計プロセス</title>
+    <meta name="description" content="仮説構築→反証検証→戦略確定 3フェーズの思考の旅路">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-card-hover: #1a1a28;
+            --text-primary: #e8e8f0;
+            --text-secondary: #8888a0;
+            --text-muted: #5a5a70;
+            --phase1: #4A90D9;
+            --phase1-glow: rgba(74, 144, 217, 0.3);
+            --phase1-bg: rgba(74, 144, 217, 0.06);
+            --phase2: #E8943A;
+            --phase2-glow: rgba(232, 148, 58, 0.3);
+            --phase2-bg: rgba(232, 148, 58, 0.06);
+            --phase3: #45B76B;
+            --phase3-glow: rgba(69, 183, 107, 0.3);
+            --phase3-bg: rgba(69, 183, 107, 0.06);
+            --accent: #a78bfa;
+            --border: rgba(255, 255, 255, 0.06);
+            --radius: 16px;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.12) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            background: rgba(167, 139, 250, 0.08);
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin-bottom: 32px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #a0a0c0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin-bottom: 48px;
+        }
+
+        /* ── Phase Flow ── */
+        .phase-flow {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .phase-pill {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .phase-pill.p1 {
+            background: var(--phase1-bg);
+            color: var(--phase1);
+            border: 1px solid rgba(74, 144, 217, 0.2);
+        }
+
+        .phase-pill.p2 {
+            background: var(--phase2-bg);
+            color: var(--phase2);
+            border: 1px solid rgba(232, 148, 58, 0.2);
+        }
+
+        .phase-pill.p3 {
+            background: var(--phase3-bg);
+            color: var(--phase3);
+            border: 1px solid rgba(69, 183, 107, 0.2);
+        }
+
+        .phase-arrow {
+            font-size: 20px;
+            color: var(--text-muted);
+        }
+
+        /* ── Section ── */
+        .section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-label {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-label.p1 {
+            color: var(--phase1);
+        }
+
+        .section-label.p2 {
+            color: var(--phase2);
+        }
+
+        .section-label.p3 {
+            color: var(--phase3);
+        }
+
+        .section-label.summary {
+            color: var(--accent);
+        }
+
+        .section-title {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ── Divider ── */
+        .divider {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--text-muted), transparent);
+        }
+
+        .divider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .divider-dot.p1 {
+            background: var(--phase1);
+            box-shadow: 0 0 20px var(--phase1-glow);
+        }
+
+        .divider-dot.p2 {
+            background: var(--phase2);
+            box-shadow: 0 0 20px var(--phase2-glow);
+        }
+
+        .divider-dot.p3 {
+            background: var(--phase3);
+            box-shadow: 0 0 20px var(--phase3-glow);
+        }
+
+        /* ── Cards ── */
+        .card-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .card-grid.two-col {
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+
+        .card.p1::before {
+            background: var(--phase1);
+        }
+
+        .card.p2::before {
+            background: var(--phase2);
+        }
+
+        .card.p3::before {
+            background: var(--phase3);
+        }
+
+        .card-icon {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .card p,
+        .card li {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card ul li {
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+        }
+
+        /* ── Insight Box ── */
+        .insight {
+            margin-top: 20px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.7;
+        }
+
+        .insight.p1 {
+            background: var(--phase1-bg);
+            color: var(--phase1);
+            border-left: 3px solid var(--phase1);
+        }
+
+        .insight.p2 {
+            background: var(--phase2-bg);
+            color: var(--phase2);
+            border-left: 3px solid var(--phase2);
+        }
+
+        .insight.p3 {
+            background: var(--phase3-bg);
+            color: var(--phase3);
+            border-left: 3px solid var(--phase3);
+        }
+
+        /* ── Evolution Arrow ── */
+        .evolution {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .evolution h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+        }
+
+        .evo-flow {
+            display: flex;
+            align-items: stretch;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .evo-step {
+            flex: 1;
+            min-width: 200px;
+            padding: 20px;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .evo-step.p1 {
+            background: var(--phase1-bg);
+            border: 1px solid rgba(74, 144, 217, 0.15);
+        }
+
+        .evo-step.p2 {
+            background: var(--phase2-bg);
+            border: 1px solid rgba(232, 148, 58, 0.15);
+        }
+
+        .evo-step.p3 {
+            background: var(--phase3-bg);
+            border: 1px solid rgba(69, 183, 107, 0.15);
+        }
+
+        .evo-step-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .evo-step.p1 .evo-step-label {
+            color: var(--phase1);
+        }
+
+        .evo-step.p2 .evo-step-label {
+            color: var(--phase2);
+        }
+
+        .evo-step.p3 .evo-step-label {
+            color: var(--phase3);
+        }
+
+        .evo-step-content {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .evo-arrow {
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        /* ── Blind Spot ── */
+        .blind-spot {
+            background: var(--bg-card);
+            border: 1px solid rgba(232, 148, 58, 0.2);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blind-spot::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--phase2), transparent);
+        }
+
+        .blind-spot-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 8px;
+            background: rgba(232, 148, 58, 0.15);
+            color: var(--phase2);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .blind-spot h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .blind-spot p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .before-after {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 16px;
+            margin-top: 20px;
+            align-items: center;
+        }
+
+        .ba-box {
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .ba-box.before {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+
+        .ba-box.after {
+            background: var(--phase3-bg);
+            border: 1px solid rgba(69, 183, 107, 0.15);
+            color: var(--phase3);
+        }
+
+        .ba-arrow {
+            font-size: 24px;
+            color: var(--text-muted);
+        }
+
+        /* ── Table ── */
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 16px;
+            font-size: 14px;
+        }
+
+        .data-table th {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ── Summary Cards ── */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .summary-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .summary-num {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 4px;
+        }
+
+        .summary-card:nth-child(1) .summary-num {
+            color: var(--phase1);
+        }
+
+        .summary-card:nth-child(2) .summary-num {
+            color: var(--phase2);
+        }
+
+        .summary-card:nth-child(3) .summary-num {
+            color: var(--phase3);
+        }
+
+        .summary-card:nth-child(4) .summary-num {
+            color: var(--accent);
+        }
+
+        .summary-card:nth-child(5) .summary-num {
+            color: #f87171;
+        }
+
+        .summary-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* ── Final Quote ── */
+        .final-quote {
+            text-align: center;
+            padding: 80px 24px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .final-quote blockquote {
+            font-size: clamp(20px, 3vw, 28px);
+            font-weight: 700;
+            line-height: 1.6;
+            color: var(--text-primary);
+            border: none;
+            position: relative;
+        }
+
+        .final-quote blockquote::before {
+            content: '"';
+            font-size: 80px;
+            color: var(--accent);
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            opacity: 0.3;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            padding: 40px 24px;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ── Scroll Animations ── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .section {
+                padding: 48px 16px;
+            }
+
+            .card {
+                padding: 24px;
+            }
+
+            .before-after {
+                grid-template-columns: 1fr;
+            }
+
+            .ba-arrow {
+                transform: rotate(90deg);
+                justify-self: center;
+            }
+
+            .evo-flow {
+                flex-direction: column;
+            }
+
+            .evo-arrow {
+                transform: rotate(90deg);
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══ Hero ══ -->
+    <section class="hero">
+        <div class="hero-badge">📐 SNS CONCEPT DESIGN PROCESS</div>
+        <h1>えみゅアカウント<br>思考プロセスの全記録</h1>
+        <p class="hero-sub">仮説構築 → 反証検証 → 戦略確定<br>3フェーズの思考がどう進化したかを追う</p>
+        <div class="phase-flow">
+            <div class="phase-pill p1">🔵 仮説</div>
+            <span class="phase-arrow">→</span>
+            <div class="phase-pill p2">🟠 反証</div>
+            <span class="phase-arrow">→</span>
+            <div class="phase-pill p3">🟢 戦略</div>
+        </div>
+    </section>
+
+    <!-- ══ PHASE 1: 仮説 ══ -->
+    <div class="divider">
+        <div class="divider-dot p1"></div>
+    </div>
+
+    <section class="section">
+        <div class="section-header fade-in">
+            <div class="section-label p1">Phase 1</div>
+            <h2 class="section-title">仮説 — 何を信じて始めたのか</h2>
+            <p class="section-desc">ポジショニング、ペルソナ、ペイン構造の初期設計</p>
+        </div>
+
+        <div class="card-grid two-col">
+            <div class="card p1 fade-in">
+                <div class="card-icon">🎯</div>
+                <h3>戦略的ポジション</h3>
+                <p>『科学的スピリチュアル × 自己実現』</p>
+                <p style="margin-top:12px">テクニック層・心理学層・既存スピリチュアル層が到達できない統合領域を狙う</p>
+                <div class="insight p1">💡 この時点の信念:「スピリチュアルを科学的に言い換えれば知的層に刺さる」</div>
+            </div>
+
+            <div class="card p1 fade-in">
+                <div class="card-icon">📋</div>
+                <h3>メインコンセプト候補（4つ）</h3>
+                <ul>
+                    <li><strong>⭐ 内面変容コーチング</strong> — スピを使わず科学的に聞こえる</li>
+                    <li>認知行動的自己実現 — 認知科学ベースの印象</li>
+                    <li>統合的恋愛心理学 — 学術的信頼 × 実用性</li>
+                    <li>マインドフル・リレーションシップ — 科学的に実証された概念</li>
+                </ul>
+            </div>
+
+            <div class="card p1 fade-in">
+                <div class="card-icon">👤</div>
+                <h3>ペルソナ — たった1人の想定</h3>
+                <p><strong>美咲 / 32歳 / IT企業マーケティングマネージャー</strong></p>
+                <ul style="margin-top:12px">
+                    <li>恋愛テクニックを学んだが効果なし</li>
+                    <li>心理学も理解したが恋愛は改善しない</li>
+                    <li>スピリチュアルに興味はあるが知的に納得できない</li>
+                </ul>
+                <div class="insight p1">💬「信じたいけど、根拠がないと怖い。怪しいのは嫌」</div>
+            </div>
+
+            <div class="card p1 fade-in">
+                <div class="card-icon">🧠</div>
+                <h3>ペイン構造 — 4層モデル</h3>
+                <ul>
+                    <li><strong>表層:</strong> テクニックが効かない</li>
+                    <li><strong>中層:</strong> 心理学を学んでも変わらない</li>
+                    <li><strong>深層:</strong> 自己価値感の欠如 / 愛着パターンの歪み</li>
+                    <li><strong>根源:</strong> 自己理解の欠如 / 人生観・価値観の不在</li>
+                </ul>
+                <div class="insight p1">✅ 真のニーズ: 科学的説明 × 行動変容 × 統合された世界観 × ありのままで愛される</div>
+            </div>
+
+            <div class="card p1 fade-in" style="grid-column: 1 / -1;">
+                <div class="card-icon">⚔️</div>
+                <h3>差別化 — 初期仮説</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>競合タイプ</th>
+                            <th>弱点</th>
+                            <th>えみゅの優位性</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>テクニック系</td>
+                            <td>表面的で持続しない</td>
+                            <td>根本から変わる</td>
+                        </tr>
+                        <tr>
+                            <td>心理学系</td>
+                            <td>知識止まりで行動変容に弱い</td>
+                            <td>行動変容まで導く</td>
+                        </tr>
+                        <tr>
+                            <td>スピリチュアル系</td>
+                            <td>科学的根拠に欠ける</td>
+                            <td>科学的説明で納得感</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="insight p1">核心:「スピリチュアルの深さ × 科学の信頼性 × 心理学の実用性」= 統合</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ PHASE 2: 反証 ══ -->
+    <div class="divider">
+        <div class="divider-dot p2"></div>
+    </div>
+
+    <section class="section">
+        <div class="section-header fade-in">
+            <div class="section-label p2">Phase 2</div>
+            <h2 class="section-title">反証 — 仮説のどこが間違っていたのか</h2>
+            <p class="section-desc">市場データとの照合で発見された3つの重大な盲点</p>
+        </div>
+
+        <!-- 検証結果 -->
+        <div class="card p2 fade-in" style="margin-bottom:32px;">
+            <div class="card-icon">✅</div>
+            <h3>まず、正しかったこと（80%）</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>仮説</th>
+                        <th>検証結果</th>
+                        <th>根拠</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>テクニック・心理学の限界層</td>
+                        <td>★★★★★ 強く実在</td>
+                        <td>恋愛コーチング系サイト多数、note、X投稿</td>
+                    </tr>
+                    <tr>
+                        <td>スピリチュアルへの両価的感情層</td>
+                        <td>★★★★☆ 明確に実在</td>
+                        <td>占い市場1兆円 vs カウンセリング350億円</td>
+                    </tr>
+                    <tr>
+                        <td>自己価値感欠如・愛着障害層</td>
+                        <td>★★★★★ 非常に強く実在</td>
+                        <td>検索ボリューム大、20代〜40代全年齢で確認</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 盲点1 -->
+        <div class="blind-spot fade-in">
+            <div class="blind-spot-badge">⚠️ 盲点 ①</div>
+            <h3>ターゲットが狭すぎる</h3>
+            <p>32歳女性の単一ペルソナでは市場の一部しかカバーできていない。実際には20代後半〜40代前半まで、年齢ごとに異なる悩みを持つ層が確認された。</p>
+            <div class="before-after">
+                <div class="ba-box before">
+                    <div style="font-size:12px;opacity:0.7;margin-bottom:4px">BEFORE</div>
+                    32歳女性のみ
+                </div>
+                <span class="ba-arrow">→</span>
+                <div class="ba-box after">
+                    <div style="font-size:12px;opacity:0.7;margin-bottom:4px">AFTER</div>
+                    28歳〜42歳の知的で自立した女性
+                </div>
+            </div>
+            <div class="insight p2" style="margin-top:16px">💡 30代後半〜40代は最も購買意欲が高い層だった</div>
+        </div>
+
+        <!-- 盲点2 -->
+        <div class="blind-spot fade-in">
+            <div class="blind-spot-badge">⚠️ 盲点 ②</div>
+            <h3>男性市場を完全に見落とし</h3>
+            <p>「恋愛 男性向け」検索結果100万件以上。マッチングアプリでは男性の課金率が女性より圧倒的に高い。本質的アプローチを提供する競合がほぼ不在。</p>
+            <div class="before-after">
+                <div class="ba-box before">
+                    <div style="font-size:12px;opacity:0.7;margin-bottom:4px">BEFORE</div>
+                    女性のみ（暗黙の前提）
+                </div>
+                <span class="ba-arrow">→</span>
+                <div class="ba-box after">
+                    <div style="font-size:12px;opacity:0.7;margin-bottom:4px">AFTER</div>
+                    男性市場も視野に（段階展開）
+                </div>
+            </div>
+            <div class="insight p2" style="margin-top:16px">💡 男性の悩み構造が女性とほぼ同一 = 同じコンセプトで展開可能</div>
+        </div>
+
+        <!-- 盲点3 -->
+        <div class="blind-spot fade-in">
+            <div class="blind-spot-badge">⚠️ 盲点 ③</div>
+            <h3>「科学的スピリチュアル」の差別化が弱い</h3>
+            <p>競合の脳科学系コーチも「科学的に」と謳っている。言葉だけでは差別化できない。</p>
+            <div class="before-after">
+                <div class="ba-box before">
+                    <div style="font-size:12px;opacity:0.7;margin-bottom:4px">弱い差別化</div>
+                    「科学的スピリチュアル」
+                </div>
+                <span class="ba-arrow">→</span>
+                <div class="ba-box after">
+                    <div style="font-size:12px;opacity:0.7;margin-bottom:4px">強い差別化</div>
+                    「テクニック卒業生」入口 + 3段階変容
+                </div>
+            </div>
+            <div class="insight p2" style="margin-top:16px">💡 入口を明確にし、出口（構造化されたプログラム）を示すことで競合と一線を画す</div>
+        </div>
+    </section>
+
+    <!-- ══ PHASE 3: 戦略 ══ -->
+    <div class="divider">
+        <div class="divider-dot p3"></div>
+    </div>
+
+    <section class="section">
+        <div class="section-header fade-in">
+            <div class="section-label p3">Phase 3</div>
+            <h2 class="section-title">戦略 — 盲点を修正して確定したもの</h2>
+            <p class="section-desc">4ペルソナ統合コンセプト、コンテンツ戦略、12ヶ月ロードマップ</p>
+        </div>
+
+        <!-- 4ペルソナ -->
+        <div class="card-grid two-col">
+            <div class="card p3 fade-in">
+                <div class="card-icon">👩‍💻</div>
+                <h3>ペルソナA: テクニック卒業生</h3>
+                <p><strong>28-35歳</strong> — 知識あるのに変われない焦り</p>
+                <div class="insight p3" style="margin-top:12px">「テクニック卒業、おめでとうございます。問題はHowではなくWhoだったのです」</div>
+            </div>
+            <div class="card p3 fade-in">
+                <div class="card-icon">💍</div>
+                <h3>ペルソナB: 真剣婚活層</h3>
+                <p><strong>35-44歳</strong> — 条件では選ばれるが愛されない</p>
+                <div class="insight p3" style="margin-top:12px">「条件で選ばれる結婚より、本質で愛される人生を」</div>
+            </div>
+            <div class="card p3 fade-in">
+                <div class="card-icon">🔄</div>
+                <h3>ペルソナC: 恋愛依存脱却層</h3>
+                <p><strong>25-38歳</strong> — 同じパターンを繰り返す</p>
+                <div class="insight p3" style="margin-top:12px">「愛着パターンという無意識のプログラム。書き換えられます」</div>
+            </div>
+            <div class="card p3 fade-in">
+                <div class="card-icon">🧔</div>
+                <h3>ペルソナD: 男性非モテ脱却層</h3>
+                <p><strong>22-38歳</strong> — 自信がないから見透かされる</p>
+                <div class="insight p3" style="margin-top:12px">「"モテるテクニック"より"モテる自分"になる」</div>
+            </div>
+        </div>
+
+        <!-- 統合コンセプト -->
+        <div class="card p3 fade-in" style="margin-top:32px; text-align:center; padding:48px 32px;">
+            <div class="card-icon">🏆</div>
+            <h3 style="font-size:24px;margin-bottom:24px">最終統合コンセプト</h3>
+            <p style="font-size:20px;font-weight:700;color:var(--text-primary);margin-bottom:16px">テクニックを卒業したあなたへ。</p>
+            <p style="font-size:15px;color:var(--text-secondary);margin-bottom:24px">
+                恋愛の「やり方」は、もう十分学びました。<br>次に変えるべきは、あなた自身の「在り方」です。</p>
+            <div style="display:flex;flex-direction:column;gap:12px;max-width:400px;margin:0 auto;text-align:left">
+                <div
+                    style="padding:12px 20px;border-radius:10px;background:rgba(74,144,217,0.1);border:1px solid rgba(74,144,217,0.2);font-size:14px;font-weight:600;color:var(--phase1)">
+                    Lv.1 行動パターンを変える</div>
+                <div
+                    style="padding:12px 20px;border-radius:10px;background:rgba(232,148,58,0.1);border:1px solid rgba(232,148,58,0.2);font-size:14px;font-weight:600;color:var(--phase2)">
+                    Lv.2 信念・感情を変える</div>
+                <div
+                    style="padding:12px 20px;border-radius:10px;background:rgba(69,183,107,0.1);border:1px solid rgba(69,183,107,0.2);font-size:14px;font-weight:600;color:var(--phase3)">
+                    Lv.3 アイデンティティを変える</div>
+            </div>
+            <p style="margin-top:24px;font-size:15px;color:var(--text-secondary)">目指すのは「恋愛成就」ではなく、<br><strong
+                    style="color:var(--text-primary)">恋愛を通じた「人生全体の変容」</strong>です。</p>
+        </div>
+
+        <!-- コンテンツ戦略 -->
+        <div class="card p3 fade-in" style="margin-top:32px;">
+            <div class="card-icon">📅</div>
+            <h3>週間コンテンツカレンダー — 週9本体制</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>曜日</th>
+                        <th>タイプ</th>
+                        <th>主ターゲット</th>
+                        <th>テーマ例</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>月</strong></td>
+                        <td>教育系</td>
+                        <td>全員</td>
+                        <td>科学的スピリチュアル解説</td>
+                    </tr>
+                    <tr>
+                        <td><strong>火</strong></td>
+                        <td>診断系</td>
+                        <td>A, C</td>
+                        <td>恋愛パターン診断</td>
+                    </tr>
+                    <tr>
+                        <td><strong>水</strong></td>
+                        <td>ストーリー系</td>
+                        <td>B, C</td>
+                        <td>クライアント変容事例</td>
+                    </tr>
+                    <tr>
+                        <td><strong>木</strong></td>
+                        <td>教育系</td>
+                        <td>A, D</td>
+                        <td>テクニックvs在り方</td>
+                    </tr>
+                    <tr>
+                        <td><strong>金</strong></td>
+                        <td>反論・挑発系</td>
+                        <td>A, D</td>
+                        <td>〇〇が効かない理由</td>
+                    </tr>
+                    <tr>
+                        <td><strong>土</strong></td>
+                        <td>診断系</td>
+                        <td>全員</td>
+                        <td>3段階変容レベルチェック</td>
+                    </tr>
+                    <tr>
+                        <td><strong>日</strong></td>
+                        <td>アクション系</td>
+                        <td>B, C</td>
+                        <td>週末ワークショップ</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 12ヶ月ロードマップ -->
+        <div class="card p3 fade-in" style="margin-top:32px;">
+            <div class="card-icon">🗓️</div>
+            <h3>12ヶ月ロードマップ</h3>
+            <div class="evo-flow" style="margin-top:20px">
+                <div class="evo-step p1">
+                    <div class="evo-step-label">Phase 1 (1-3M)</div>
+                    <div class="evo-step-content">ブランド確立</div>
+                    <p style="font-size:13px;color:var(--text-muted);margin-top:8px">プロフ最適化 / 教育コンテンツ / FL +500</p>
+                </div>
+                <div class="evo-arrow">→</div>
+                <div class="evo-step p2">
+                    <div class="evo-step-label">Phase 2 (4-6M)</div>
+                    <div class="evo-step-content">コミュニティ形成</div>
+                    <p style="font-size:13px;color:var(--text-muted);margin-top:8px">ペルソナ別強化 / DM +30件/月 / 有料note</p>
+                </div>
+                <div class="evo-arrow">→</div>
+                <div class="evo-step p3">
+                    <div class="evo-step-label">Phase 3 (7-12M)</div>
+                    <div class="evo-step-content">マネタイズ</div>
+                    <p style="font-size:13px;color:var(--text-muted);margin-top:8px">オンラインPG 98K / 個別 298K / グループ 49.8K
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ Summary ══ -->
+    <div class="divider">
+        <div class="divider-dot" style="background:var(--accent);box-shadow:0 0 20px rgba(167,139,250,0.4)"></div>
+    </div>
+
+    <section class="section">
+        <div class="section-header fade-in">
+            <div class="section-label summary">Summary</div>
+            <h2 class="section-title">5つの重要な転換点</h2>
+        </div>
+
+        <!-- Evolution Arrows -->
+        <div class="evolution fade-in">
+            <h3>1. ポジショニング</h3>
+            <div class="evo-flow">
+                <div class="evo-step p1">
+                    <div class="evo-step-label">仮説</div>
+                    <div class="evo-step-content">「科学的スピリチュアル」</div>
+                </div>
+                <div class="evo-arrow">→</div>
+                <div class="evo-step p2">
+                    <div class="evo-step-label">反証</div>
+                    <div class="evo-step-content">競合も同じことを言っている</div>
+                </div>
+                <div class="evo-arrow">→</div>
+                <div class="evo-step p3">
+                    <div class="evo-step-label">戦略</div>
+                    <div class="evo-step-content">「テクニック卒業生」入口</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="evolution fade-in">
+            <h3>2. ターゲット年齢</h3>
+            <div class="evo-flow">
+                <div class="evo-step p1">
+                    <div class="evo-step-label">仮説</div>
+                    <div class="evo-step-content">32歳女性のみ</div>
+                </div>
+                <div class="evo-arrow">→</div>
+                <div class="evo-step p2">
+                    <div class="evo-step-label">反証</div>
+                    <div class="evo-step-content">年齢層が狭すぎる</div>
+                </div>
+                <div class="evo-arrow">→</div>
+                <div class="evo-step p3">
+                    <div class="evo-step-label">戦略</div>
+                    <div class="evo-step-content">28-44歳 × 4ペルソナ</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="evolution fade-in">
+            <h3>3. ターゲット性別</h3>
+            <div class="evo-flow">
+                <div class="evo-step p1">
+                    <div class="evo-step-label">仮説</div>
+                    <div class="evo-step-content">女性限定（暗黙の前提）</div>
+                </div>
+                <div class="evo-arrow">→</div>
+                <div class="evo-step p2">
+                    <div class="evo-step-label">反証</div>
+                    <div class="evo-step-content">男性市場に巨大な潜在需要</div>
+                </div>
+                <div class="evo-arrow">→</div>
+                <div class="evo-step p3">
+                    <div class="evo-step-label">戦略</div>
+                    <div class="evo-step-content">男性ペルソナD追加（段階展開）</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="evolution fade-in">
+            <h3>4. 言語戦略</h3>
+            <div class="evo-flow">
+                <div class="evo-step p1">
+                    <div class="evo-step-label">仮説</div>
+                    <div class="evo-step-content">スピ用語の一対一置換テーブル</div>
+                </div>
+                <div class="evo-arrow">→</div>
+                <div class="evo-step p2">
+                    <div class="evo-step-label">反証</div>
+                    <div class="evo-step-content">「スピ」という言葉自体が不要</div>
+                </div>
+                <div class="evo-arrow">→</div>
+                <div class="evo-step p3">
+                    <div class="evo-step-label">戦略</div>
+                    <div class="evo-step-content">科学的説明で自然に置換（RAS等）</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="evolution fade-in">
+            <h3>5. 実行計画</h3>
+            <div class="evo-flow">
+                <div class="evo-step p1">
+                    <div class="evo-step-label">仮説</div>
+                    <div class="evo-step-content">方向性のみ / 切り口3パターン</div>
+                </div>
+                <div class="evo-arrow">→</div>
+                <div class="evo-step p2">
+                    <div class="evo-step-label">反証</div>
+                    <div class="evo-step-content">セグメント別チャネル＋単価感</div>
+                </div>
+                <div class="evo-arrow">→</div>
+                <div class="evo-step p3">
+                    <div class="evo-step-label">戦略</div>
+                    <div class="evo-step-content">週9本 × 12ヶ月ロードマップ</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="summary-grid fade-in" style="margin-top:48px;">
+            <div class="summary-card">
+                <div class="summary-num">80%</div>
+                <div class="summary-label">仮説の正しさ</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-num">3</div>
+                <div class="summary-label">発見された盲点</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-num">4</div>
+                <div class="summary-label">最終ペルソナ数</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-num">3x</div>
+                <div class="summary-label">市場ポテンシャル拡大</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-num">12M</div>
+                <div class="summary-label">ロードマップ期間</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ Final Quote ══ -->
+    <div class="final-quote fade-in">
+        <blockquote>
+            仮説は80%正しかったが、<br>
+            20%の盲点の修正で<br>
+            市場ポテンシャルは<br>
+            <span style="color:var(--phase3)">3倍以上に拡大可能</span>となった
+        </blockquote>
+    </div>
+
+    <footer class="footer">
+        えみゅアカウント SNSコンセプト設計 — 思考プロセスの全記録
+    </footer>
+
+    <script>
+        // Scroll-based fade-in animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
